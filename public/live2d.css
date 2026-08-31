@@ -1,7 +1,7 @@
 /* OpenList Live2D Widget */
 #openlist-live2d-container {
     position: fixed;
-    right: 0;
+    left: 0;
     bottom: 0;
     width: 480px;
     height: 630px;

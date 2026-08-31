@@ -16,7 +16,7 @@
     collapsible: true,
     collapsed: false,
     zIndex: 9999,
-    position: 'bottom-right'
+    position: 'bottom-left'
   };
 
   var CONFIG = Object.assign({}, DEFAULT_CONFIG, window.OpenListLive2DConfig || {});

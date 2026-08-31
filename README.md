@@ -212,4 +212,4 @@ var CDN = {
 | `collapsible` | `true` | 是否显示收缩按钮 |
 | `collapsed` | `false` | 初始是否收缩 |
 | `zIndex` | `9999` | 挂件层级 |
-| `position` | `bottom-right` | 显示位置 |
+| `position` | `bottom-left` | 显示位置 |
