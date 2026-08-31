@@ -55,18 +55,23 @@
     if (CONFIG.position === 'bottom-right') {
       container.style.right = '0';
       container.style.bottom = '0';
+      container.setAttribute('data-side', 'right');
     } else if (CONFIG.position === 'bottom-left') {
       container.style.left = '0';
       container.style.bottom = '0';
+      container.setAttribute('data-side', 'left');
     } else if (CONFIG.position === 'top-right') {
       container.style.right = '0';
       container.style.top = '0';
+      container.setAttribute('data-side', 'right');
     } else if (CONFIG.position === 'top-left') {
       container.style.left = '0';
       container.style.top = '0';
+      container.setAttribute('data-side', 'left');
     } else {
       container.style.right = '0';
       container.style.bottom = '0';
+      container.setAttribute('data-side', 'right');
     }
 
     document.body.appendChild(container);

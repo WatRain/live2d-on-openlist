@@ -7,6 +7,7 @@
     height: 630px;
     pointer-events: none;
     z-index: 9999;
+    transition: transform 0.3s ease;
 }
 
 #openlist-live2d-container canvas {
@@ -22,18 +23,18 @@
     cursor: grabbing;
 }
 
-/* 收缩按钮 */
+/* 收缩按钮（展开状态，尽量不显眼） */
 #openlist-live2d-toggle {
     position: absolute;
     top: 0;
     right: 0;
-    width: 36px;
-    height: 36px;
+    width: 28px;
+    height: 28px;
     border: none;
-    border-radius: 0 0 0 10px;
-    background: rgba(0, 0, 0, 0.45);
-    color: #fff;
-    font-size: 20px;
+    border-radius: 0 0 0 8px;
+    background: rgba(0, 0, 0, 0.15);
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 14px;
     line-height: 1;
     cursor: pointer;
     pointer-events: auto;
@@ -45,13 +46,14 @@
 }
 
 #openlist-live2d-toggle:hover {
-    background: rgba(0, 0, 0, 0.65);
+    background: rgba(0, 0, 0, 0.25);
+    color: rgba(255, 255, 255, 0.85);
 }
 
-/* 收缩状态 */
+/* 收缩状态：小按钮贴到屏幕侧边 */
 #openlist-live2d-container.collapsed {
-    width: 52px !important;
-    height: 52px !important;
+    width: 28px !important;
+    height: 28px !important;
 }
 
 #openlist-live2d-container.collapsed canvas {
@@ -63,8 +65,20 @@
     right: 0;
     width: 100%;
     height: 100%;
-    border-radius: 12px;
-    font-size: 26px;
+    border-radius: 8px;
+    font-size: 14px;
+    background: rgba(0, 0, 0, 0.12);
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* 右侧贴边：只露出一个小边 */
+#openlist-live2d-container.collapsed[data-side="right"] {
+    transform: translateX(65%);
+}
+
+/* 左侧贴边：只露出一个小边 */
+#openlist-live2d-container.collapsed[data-side="left"] {
+    transform: translateX(-65%);
 }
 
 @media (max-width: 768px) {
@@ -74,13 +88,17 @@
     }
 
     #openlist-live2d-container.collapsed {
-        width: 44px !important;
-        height: 44px !important;
+        width: 24px !important;
+        height: 24px !important;
     }
 
     #openlist-live2d-toggle {
-        width: 30px;
-        height: 30px;
-        font-size: 16px;
+        width: 24px;
+        height: 24px;
+        font-size: 12px;
+    }
+
+    #openlist-live2d-container.collapsed #openlist-live2d-toggle {
+        font-size: 12px;
     }
 }
