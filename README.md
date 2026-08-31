@@ -205,8 +205,8 @@ var CDN = {
 | `modelPath` | `/live2d/yachiyo/yachiyo.model3.json` | 模型 json 地址 |
 | `width` | `320` | 挂件宽度 |
 | `height` | `420` | 挂件高度 |
-| `scale` | `0.18` | 桌面端缩放 |
-| `mobileScale` | `0.1` | 移动端缩放 |
+| `scale` | `0.18` | 桌面端最大缩放，超出容器会自动缩小到完整显示 |
+| `mobileScale` | `0.1` | 移动端最大缩放，超出容器会自动缩小到完整显示 |
 | `enableMobile` | `true` | 是否在移动端显示 |
 | `zIndex` | `9999` | 挂件层级 |
 | `position` | `bottom-right` | 显示位置 |

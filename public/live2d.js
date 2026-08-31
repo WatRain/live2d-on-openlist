@@ -106,7 +106,12 @@
       function layout() {
         var w = container.clientWidth || CONFIG.width;
         var h = container.clientHeight || CONFIG.height;
-        var scale = w < 768 ? CONFIG.mobileScale : CONFIG.scale;
+        var bounds = model.getLocalBounds();
+        var fitScale = Math.min(w / bounds.width, h / bounds.height);
+        var scale = Math.min(CONFIG.scale, fitScale);
+        if (w < 768) {
+          scale = Math.min(scale, CONFIG.mobileScale);
+        }
         model.scale.set(scale);
         model.position.set(w / 2, h);
       }
