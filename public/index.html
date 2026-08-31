@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>live2d-on-openlist Preview</title>
+  <link rel="stylesheet" href="/live2d.css">
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #1e1e2e, #302d43);
+      color: #eee;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .tip {
+      text-align: center;
+      padding: 24px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="tip">
+    <h1>live2d-on-openlist</h1>
+    <p>右下角正在显示：八千代辉夜姬</p>
+    <p>如果看不到模型，请打开浏览器控制台查看报错。</p>
+  </div>
+
+  <script>
+    window.OpenListLive2DConfig = {
+      modelPath: '/live2d/yachiyo/yachiyo.model3.json'
+    };
+  </script>
+  <script src="/live2d.js"></script>
+</body>
+</html>

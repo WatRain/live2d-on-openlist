@@ -1,0 +1,129 @@
+/**
+ * OpenList Live2D Widget
+ * 通过 pixi-live2d-display 加载 Cubism 3/4 模型
+ */
+(function () {
+  'use strict';
+
+  var DEFAULT_CONFIG = {
+    modelPath: '/live2d/yachiyo/yachiyo.model3.json',
+    width: 320,
+    height: 420,
+    scale: 0.18,
+    mobileScale: 0.1,
+    enableMobile: true,
+    zIndex: 9999,
+    position: 'bottom-right'
+  };
+
+  var CONFIG = Object.assign({}, DEFAULT_CONFIG, window.OpenListLive2DConfig || {});
+
+  if (!CONFIG.enableMobile && window.innerWidth < 768) {
+    return;
+  }
+
+  var CDN = {
+    pixi: 'https://cdn.jsdelivr.net/npm/pixi.js@6.5.10/dist/browser/pixi.min.js',
+    cubismCore: 'https://cubism.live2d.com/sdk-web/cubismcore/live2dcubismcore.min.js',
+    cubism4: 'https://cdn.jsdelivr.net/npm/pixi-live2d-display@0.4.0/dist/cubism4.min.js'
+  };
+
+  function loadScript(src) {
+    return new Promise(function (resolve, reject) {
+      var script = document.createElement('script');
+      script.src = src;
+      script.async = true;
+      script.onload = resolve;
+      script.onerror = function () {
+        reject(new Error('Failed to load script: ' + src));
+      };
+      document.head.appendChild(script);
+    });
+  }
+
+  function createContainer() {
+    var container = document.createElement('div');
+    container.id = 'openlist-live2d-container';
+    container.style.width = CONFIG.width + 'px';
+    container.style.height = CONFIG.height + 'px';
+    container.style.zIndex = CONFIG.zIndex;
+
+    if (CONFIG.position === 'bottom-right') {
+      container.style.right = '0';
+      container.style.bottom = '0';
+    } else if (CONFIG.position === 'bottom-left') {
+      container.style.left = '0';
+      container.style.bottom = '0';
+    } else if (CONFIG.position === 'top-right') {
+      container.style.right = '0';
+      container.style.top = '0';
+    } else if (CONFIG.position === 'top-left') {
+      container.style.left = '0';
+      container.style.top = '0';
+    } else {
+      container.style.right = '0';
+      container.style.bottom = '0';
+    }
+
+    document.body.appendChild(container);
+    return container;
+  }
+
+  async function init() {
+    var container = createContainer();
+
+    try {
+      if (!window.PIXI) {
+        await loadScript(CDN.pixi);
+      }
+
+      if (!window.Live2DCubismCore) {
+        await loadScript(CDN.cubismCore);
+      }
+
+      if (!window.PIXI || !window.PIXI.live2d) {
+        await loadScript(CDN.cubism4);
+      }
+
+      var app = new PIXI.Application({
+        view: document.createElement('canvas'),
+        autoStart: true,
+        resizeTo: container,
+        transparent: true,
+        antialias: true,
+        resolution: window.devicePixelRatio || 1
+      });
+
+      container.appendChild(app.view);
+
+      var model = await PIXI.live2d.Live2DModel.from(CONFIG.modelPath, {
+        autoInteract: true
+      });
+
+      model.anchor.set(0.5, 1);
+      app.stage.addChild(model);
+
+      function layout() {
+        var w = container.clientWidth || CONFIG.width;
+        var h = container.clientHeight || CONFIG.height;
+        var scale = w < 768 ? CONFIG.mobileScale : CONFIG.scale;
+        model.scale.set(scale);
+        model.position.set(w / 2, h);
+      }
+
+      window.addEventListener('resize', layout);
+      layout();
+    } catch (err) {
+      console.error('[OpenList Live2D] init failed:', err);
+      if (container && container.parentNode) {
+        container.parentNode.removeChild(container);
+      }
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();

@@ -1,0 +1,29 @@
+/* OpenList Live2D Widget */
+#openlist-live2d-container {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    width: 320px;
+    height: 420px;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+#openlist-live2d-container canvas {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    pointer-events: auto;
+    cursor: grab;
+}
+
+#openlist-live2d-container canvas:active {
+    cursor: grabbing;
+}
+
+@media (max-width: 768px) {
+    #openlist-live2d-container {
+        width: 160px !important;
+        height: 220px !important;
+    }
+}
