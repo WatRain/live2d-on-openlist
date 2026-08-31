@@ -203,10 +203,10 @@ var CDN = {
 | 字段 | 默认值 | 说明 |
 |---|---|---|
 | `modelPath` | `/live2d/yachiyo/yachiyo.model3.json` | 模型 json 地址 |
-| `width` | `480` | 挂件宽度 |
-| `height` | `630` | 挂件高度 |
-| `scale` | `0.27` | 桌面端最大缩放，超出容器会自动缩小到完整显示 |
-| `mobileScale` | `0.15` | 移动端最大缩放，超出容器会自动缩小到完整显示 |
+| `width` | `840` | 挂件宽度 |
+| `height` | `1100` | 挂件高度 |
+| `scale` | `0.47` | 桌面端最大缩放，超出容器会自动缩小到完整显示 |
+| `mobileScale` | `0.26` | 移动端最大缩放，超出容器会自动缩小到完整显示 |
 | `enableMobile` | `true` | 是否在移动端显示 |
 | `draggable` | `true` | 是否允许拖动 Live2D 模型 |
 | `collapsible` | `true` | 是否显示收缩按钮 |

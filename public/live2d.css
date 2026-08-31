@@ -3,8 +3,8 @@
     position: fixed;
     right: 0;
     bottom: 0;
-    width: 480px;
-    height: 630px;
+    width: 840px;
+    height: 1100px;
     pointer-events: none;
     z-index: 9999;
     transition: transform 0.3s ease;
@@ -21,6 +21,22 @@
 
 #openlist-live2d-container canvas:active {
     cursor: grabbing;
+}
+
+/* 加载提示 */
+#openlist-live2d-loading {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 14px;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 6px 12px;
+    border-radius: 8px;
+    pointer-events: none;
+    z-index: 5;
+    white-space: nowrap;
 }
 
 /* 收缩按钮（展开状态，尽量不显眼） */
@@ -50,46 +66,45 @@
     color: rgba(255, 255, 255, 0.85);
 }
 
-/* 收缩状态：小按钮贴到屏幕侧边 */
-#openlist-live2d-container.collapsed {
-    width: 28px !important;
-    height: 28px !important;
+/* 收缩状态：保持原尺寸，整体贴到屏幕侧边，只露出小按钮 */
+#openlist-live2d-container.collapsed canvas {
+    pointer-events: none;
 }
 
-#openlist-live2d-container.collapsed canvas {
+#openlist-live2d-container.collapsed #openlist-live2d-loading {
     display: none;
 }
 
-#openlist-live2d-container.collapsed #openlist-live2d-toggle {
-    top: 0;
-    right: 0;
-    width: 100%;
-    height: 100%;
-    border-radius: 8px;
-    font-size: 14px;
-    background: rgba(0, 0, 0, 0.12);
-    color: rgba(255, 255, 255, 0.5);
-}
-
-/* 右侧贴边：只露出一个小边 */
+/* 右侧贴边 */
 #openlist-live2d-container.collapsed[data-side="right"] {
-    transform: translateX(65%);
+    transform: translateX(calc(100% - 28px));
 }
 
-/* 左侧贴边：只露出一个小边 */
+#openlist-live2d-container.collapsed[data-side="right"] #openlist-live2d-toggle {
+    left: 0;
+    right: auto;
+    width: 28px;
+    height: 28px;
+    border-radius: 0 0 8px 0;
+}
+
+/* 左侧贴边 */
 #openlist-live2d-container.collapsed[data-side="left"] {
-    transform: translateX(-65%);
+    transform: translateX(calc(-100% + 28px));
+}
+
+#openlist-live2d-container.collapsed[data-side="left"] #openlist-live2d-toggle {
+    right: 0;
+    left: auto;
+    width: 28px;
+    height: 28px;
+    border-radius: 0 0 0 8px;
 }
 
 @media (max-width: 768px) {
     #openlist-live2d-container {
-        width: 240px !important;
-        height: 330px !important;
-    }
-
-    #openlist-live2d-container.collapsed {
-        width: 24px !important;
-        height: 24px !important;
+        width: 420px !important;
+        height: 580px !important;
     }
 
     #openlist-live2d-toggle {
@@ -98,7 +113,17 @@
         font-size: 12px;
     }
 
-    #openlist-live2d-container.collapsed #openlist-live2d-toggle {
-        font-size: 12px;
+    #openlist-live2d-container.collapsed[data-side="right"] {
+        transform: translateX(calc(100% - 24px));
+    }
+
+    #openlist-live2d-container.collapsed[data-side="left"] {
+        transform: translateX(calc(-100% + 24px));
+    }
+
+    #openlist-live2d-container.collapsed[data-side="right"] #openlist-live2d-toggle,
+    #openlist-live2d-container.collapsed[data-side="left"] #openlist-live2d-toggle {
+        width: 24px;
+        height: 24px;
     }
 }

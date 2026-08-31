@@ -7,10 +7,10 @@
 
   var DEFAULT_CONFIG = {
     modelPath: '/live2d/yachiyo/yachiyo.model3.json',
-    width: 480,
-    height: 630,
-    scale: 0.27,
-    mobileScale: 0.15,
+    width: 840,
+    height: 1100,
+    scale: 0.47,
+    mobileScale: 0.26,
     enableMobile: true,
     draggable: true,
     collapsible: true,
@@ -76,9 +76,27 @@
 
     document.body.appendChild(container);
 
+    // 加载提示
+    var loading = document.createElement('div');
+    loading.id = 'openlist-live2d-loading';
+    loading.textContent = 'Live2D 加载中...';
+    container.appendChild(loading);
+
     var toggleChangeCallback = null;
+    var savedPosition = null;
+
     container.setToggleChangeCallback = function (fn) {
       toggleChangeCallback = fn;
+    };
+
+    container.hideLoading = function () {
+      if (loading && loading.parentNode) {
+        loading.parentNode.removeChild(loading);
+      }
+    };
+
+    container.showLoadingError = function () {
+      loading.textContent = 'Live2D 加载失败';
     };
 
     if (CONFIG.collapsible) {
@@ -91,6 +109,35 @@
         e.stopPropagation();
         var collapsed = container.classList.toggle('collapsed');
         toggle.textContent = collapsed ? '+' : '−';
+
+        if (collapsed) {
+          // 记住展开时的位置，收起时贴到屏幕侧边
+          savedPosition = {
+            left: container.style.left,
+            top: container.style.top,
+            right: container.style.right,
+            bottom: container.style.bottom
+          };
+
+          var side = container.getAttribute('data-side') || 'right';
+          if (side === 'left') {
+            container.style.left = '0';
+            container.style.right = 'auto';
+          } else {
+            container.style.right = '0';
+            container.style.left = 'auto';
+          }
+        } else {
+          // 展开时恢复之前的位置
+          if (savedPosition) {
+            container.style.left = savedPosition.left;
+            container.style.top = savedPosition.top;
+            container.style.right = savedPosition.right;
+            container.style.bottom = savedPosition.bottom;
+          }
+          container.style.transform = '';
+        }
+
         if (toggleChangeCallback) {
           toggleChangeCallback();
         }
@@ -230,21 +277,17 @@
       }
 
       container.setToggleChangeCallback(function () {
-        requestAnimationFrame(function () {
-          app.renderer.resize(
-            container.clientWidth || CONFIG.width,
-            container.clientHeight || CONFIG.height
-          );
-          layout();
-        });
+        // 收起/展开时不需要重建渲染器，只重新布局模型
+        layout();
       });
 
       window.addEventListener('resize', layout);
       layout();
+      container.hideLoading();
     } catch (err) {
       console.error('[OpenList Live2D] init failed:', err);
-      if (container && container.parentNode) {
-        container.parentNode.removeChild(container);
+      if (container.showLoadingError) {
+        container.showLoadingError();
       }
     }
   }
