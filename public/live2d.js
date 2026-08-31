@@ -10,7 +10,7 @@
     width: 480,
     height: 630,
     scale: 0.27,
-    mobileScale: 0.1,
+    mobileScale: 0.05,
     enableMobile: true,
     draggable: true,
     collapsible: true,
