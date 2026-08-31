@@ -102,11 +102,6 @@
 }
 
 @media (max-width: 768px) {
-    #openlist-live2d-container {
-        width: 160px !important;
-        height: 220px !important;
-    }
-
     #openlist-live2d-toggle {
         width: 24px;
         height: 24px;

@@ -10,7 +10,7 @@
     width: 480,
     height: 630,
     scale: 0.27,
-    mobileScale: 0.08,
+    mobileScale: 0.15,
     enableMobile: true,
     draggable: true,
     collapsible: true,
@@ -264,15 +264,22 @@
       app.stage.addChild(model);
 
       function layout() {
-        var w = container.clientWidth || CONFIG.width;
-        var h = container.clientHeight || CONFIG.height;
+        var isMobile = window.innerWidth < 768;
+        var maxScale = isMobile ? CONFIG.mobileScale : CONFIG.scale;
+        var maxW = CONFIG.width;
+        var maxH = CONFIG.height;
+        var padding = isMobile ? 8 : 16;
         var bounds = model.getLocalBounds();
-        var fitScale = Math.min(w / bounds.width, h / bounds.height);
-        var scale = Math.min(CONFIG.scale, fitScale);
-        if (w < 768) {
-          scale = Math.min(scale, CONFIG.mobileScale);
-        }
-        model.scale.set(scale);
+        var fitScale = Math.min(
+          maxScale,
+          (maxW - padding * 2) / bounds.width,
+          (maxH - padding * 2) / bounds.height
+        );
+        var w = Math.min(maxW, bounds.width * fitScale + padding * 2);
+        var h = Math.min(maxH, bounds.height * fitScale + padding * 2);
+        container.style.width = w + 'px';
+        container.style.height = h + 'px';
+        model.scale.set(fitScale);
         model.position.set(w / 2, h);
       }
 
