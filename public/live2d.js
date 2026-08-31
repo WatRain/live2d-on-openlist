@@ -268,18 +268,19 @@
         var maxScale = isMobile ? CONFIG.mobileScale : CONFIG.scale;
         var maxW = CONFIG.width;
         var maxH = CONFIG.height;
-        var padding = isMobile ? 8 : 16;
+        var padding = isMobile ? 4 : 8;
         var bounds = model.getLocalBounds();
         var fitScale = Math.min(
           maxScale,
           (maxW - padding * 2) / bounds.width,
           (maxH - padding * 2) / bounds.height
         );
-        var w = Math.min(maxW, bounds.width * fitScale + padding * 2);
-        var h = Math.min(maxH, bounds.height * fitScale + padding * 2);
+        model.scale.set(fitScale);
+        var w = Math.min(maxW, Math.ceil(model.width + padding * 2));
+        var h = Math.min(maxH, Math.ceil(model.height + padding * 2));
         container.style.width = w + 'px';
         container.style.height = h + 'px';
-        model.scale.set(fitScale);
+        app.renderer.resize(w, h);
         model.position.set(w / 2, h);
       }
 
