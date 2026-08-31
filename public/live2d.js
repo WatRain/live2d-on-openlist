@@ -7,12 +7,14 @@
 
   var DEFAULT_CONFIG = {
     modelPath: '/live2d/yachiyo/yachiyo.model3.json',
-    width: 320,
-    height: 420,
-    scale: 0.18,
-    mobileScale: 0.1,
+    width: 480,
+    height: 630,
+    scale: 0.27,
+    mobileScale: 0.15,
     enableMobile: true,
     draggable: true,
+    collapsible: true,
+    collapsed: false,
     zIndex: 9999,
     position: 'bottom-right'
   };
@@ -68,6 +70,25 @@
     }
 
     document.body.appendChild(container);
+
+    if (CONFIG.collapsible) {
+      var toggle = document.createElement('button');
+      toggle.id = 'openlist-live2d-toggle';
+      toggle.type = 'button';
+      toggle.setAttribute('aria-label', 'Toggle Live2D');
+      toggle.textContent = CONFIG.collapsed ? '+' : '−';
+      toggle.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var collapsed = container.classList.toggle('collapsed');
+        toggle.textContent = collapsed ? '+' : '−';
+      });
+      container.appendChild(toggle);
+
+      if (CONFIG.collapsed) {
+        container.classList.add('collapsed');
+      }
+    }
+
     return container;
   }
 

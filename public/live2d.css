@@ -3,8 +3,8 @@
     position: fixed;
     right: 0;
     bottom: 0;
-    width: 320px;
-    height: 420px;
+    width: 480px;
+    height: 630px;
     pointer-events: none;
     z-index: 9999;
 }
@@ -22,9 +22,65 @@
     cursor: grabbing;
 }
 
+/* 收缩按钮 */
+#openlist-live2d-toggle {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 0 0 0 10px;
+    background: rgba(0, 0, 0, 0.45);
+    color: #fff;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    pointer-events: auto;
+    z-index: 10;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#openlist-live2d-toggle:hover {
+    background: rgba(0, 0, 0, 0.65);
+}
+
+/* 收缩状态 */
+#openlist-live2d-container.collapsed {
+    width: 52px !important;
+    height: 52px !important;
+}
+
+#openlist-live2d-container.collapsed canvas {
+    display: none;
+}
+
+#openlist-live2d-container.collapsed #openlist-live2d-toggle {
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+    font-size: 26px;
+}
+
 @media (max-width: 768px) {
     #openlist-live2d-container {
-        width: 160px !important;
-        height: 220px !important;
+        width: 240px !important;
+        height: 330px !important;
+    }
+
+    #openlist-live2d-container.collapsed {
+        width: 44px !important;
+        height: 44px !important;
+    }
+
+    #openlist-live2d-toggle {
+        width: 30px;
+        height: 30px;
+        font-size: 16px;
     }
 }
