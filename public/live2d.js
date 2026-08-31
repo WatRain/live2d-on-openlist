@@ -7,10 +7,10 @@
 
   var DEFAULT_CONFIG = {
     modelPath: '/live2d/yachiyo/yachiyo.model3.json',
-    width: 840,
-    height: 1100,
-    scale: 0.47,
-    mobileScale: 0.26,
+    width: 480,
+    height: 630,
+    scale: 0.27,
+    mobileScale: 0.08,
     enableMobile: true,
     draggable: true,
     collapsible: true,
