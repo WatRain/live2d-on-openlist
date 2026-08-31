@@ -71,6 +71,11 @@
 
     document.body.appendChild(container);
 
+    var toggleChangeCallback = null;
+    container.setToggleChangeCallback = function (fn) {
+      toggleChangeCallback = fn;
+    };
+
     if (CONFIG.collapsible) {
       var toggle = document.createElement('button');
       toggle.id = 'openlist-live2d-toggle';
@@ -81,6 +86,9 @@
         e.stopPropagation();
         var collapsed = container.classList.toggle('collapsed');
         toggle.textContent = collapsed ? '+' : '−';
+        if (toggleChangeCallback) {
+          toggleChangeCallback();
+        }
       });
       container.appendChild(toggle);
 
@@ -215,6 +223,16 @@
         model.scale.set(scale);
         model.position.set(w / 2, h);
       }
+
+      container.setToggleChangeCallback(function () {
+        requestAnimationFrame(function () {
+          app.renderer.resize(
+            container.clientWidth || CONFIG.width,
+            container.clientHeight || CONFIG.height
+          );
+          layout();
+        });
+      });
 
       window.addEventListener('resize', layout);
       layout();
