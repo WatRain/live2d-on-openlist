@@ -12,6 +12,7 @@
     scale: 0.18,
     mobileScale: 0.1,
     enableMobile: true,
+    draggable: true,
     zIndex: 9999,
     position: 'bottom-right'
   };
@@ -47,6 +48,7 @@
     container.style.width = CONFIG.width + 'px';
     container.style.height = CONFIG.height + 'px';
     container.style.zIndex = CONFIG.zIndex;
+    container.style.userSelect = 'none';
 
     if (CONFIG.position === 'bottom-right') {
       container.style.right = '0';
@@ -67,6 +69,82 @@
 
     document.body.appendChild(container);
     return container;
+  }
+
+  function enableDrag(container, canvas) {
+    if (!CONFIG.draggable) {
+      return;
+    }
+
+    var startX = 0;
+    var startY = 0;
+    var startLeft = 0;
+    var startTop = 0;
+    var dragging = false;
+
+    function getPosition() {
+      var left = container.style.left;
+      var top = container.style.top;
+      return {
+        left: left ? parseFloat(left) : container.getBoundingClientRect().left,
+        top: top ? parseFloat(top) : container.getBoundingClientRect().top
+      };
+    }
+
+    function clamp(value, min, max) {
+      return Math.min(max, Math.max(min, value));
+    }
+
+    canvas.addEventListener('pointerdown', function (e) {
+      if (e.button !== undefined && e.button !== 0) {
+        return;
+      }
+
+      dragging = true;
+      var pos = getPosition();
+      startX = e.clientX;
+      startY = e.clientY;
+      startLeft = pos.left;
+      startTop = pos.top;
+
+      try {
+        canvas.setPointerCapture(e.pointerId);
+      } catch (err) {
+        // ignore
+      }
+
+      canvas.style.cursor = 'grabbing';
+      e.preventDefault();
+    });
+
+    canvas.addEventListener('pointermove', function (e) {
+      if (!dragging) {
+        return;
+      }
+
+      var dx = e.clientX - startX;
+      var dy = e.clientY - startY;
+      var left = startLeft + dx;
+      var top = startTop + dy;
+      var minLeft = -container.offsetWidth + 80;
+      var maxLeft = window.innerWidth - 80;
+      var minTop = 0;
+      var maxTop = window.innerHeight - 80;
+
+      container.style.left = clamp(left, minLeft, maxLeft) + 'px';
+      container.style.top = clamp(top, minTop, maxTop) + 'px';
+      container.style.right = 'auto';
+      container.style.bottom = 'auto';
+      e.preventDefault();
+    });
+
+    function stopDrag() {
+      dragging = false;
+      canvas.style.cursor = 'grab';
+    }
+
+    canvas.addEventListener('pointerup', stopDrag);
+    canvas.addEventListener('pointercancel', stopDrag);
   }
 
   async function init() {
@@ -95,6 +173,7 @@
       });
 
       container.appendChild(app.view);
+      enableDrag(container, app.view);
 
       var model = await PIXI.live2d.Live2DModel.from(CONFIG.modelPath, {
         autoInteract: true

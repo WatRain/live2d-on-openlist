@@ -208,5 +208,6 @@ var CDN = {
 | `scale` | `0.18` | 桌面端最大缩放，超出容器会自动缩小到完整显示 |
 | `mobileScale` | `0.1` | 移动端最大缩放，超出容器会自动缩小到完整显示 |
 | `enableMobile` | `true` | 是否在移动端显示 |
+| `draggable` | `true` | 是否允许拖动 Live2D 模型 |
 | `zIndex` | `9999` | 挂件层级 |
 | `position` | `bottom-right` | 显示位置 |
